@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:fragment="encabezado(titulo)">
+        <meta charset="UTF-8">
+        <title th:text="${titulo} + ' - ITCH'">Tutorías ITCH</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    </th:block>
+</head>
+<body>
+
+    <aside th:fragment="sidebarCoordinador" class="w-64 bg-[#0B2A4A] text-white flex flex-col p-6 h-screen sticky top-0">
+        <div class="mb-10 border-b border-white/10 pb-6 text-center">
+            <h1 class="text-xl font-bold">Coordinación</h1>
+            <p class="text-xs text-blue-300">Gestión Académica</p>
+        </div>
+        
+        <nav class="space-y-4 flex-1">
+            <a th:href="@{/coordinador/panel}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-chart-line w-5 text-center"></i> Resumen</a>
+            <a th:href="@{/coordinador/tutores}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-chalkboard-user w-5 text-center"></i> Tutores</a>
+            <a th:href="@{/coordinador/estudiantes}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-user-graduate w-5 text-center"></i> Estudiantes</a>
+            <a th:href="@{/coordinador/carreras}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-book-bookmark w-5 text-center"></i> Carreras</a>
+            <a th:href="@{/coordinador/asignacion}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-users w-5 text-center"></i> Asignación</a>
+            <a th:href="@{/coordinador/pat}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-book w-5 text-center"></i> Planes PAT</a>
+            <a th:href="@{/coordinador/busquedas}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-magnifying-glass w-5 text-center"></i> Consultas</a>
+            <a href="#" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-file-pdf w-5 text-center"></i> Reportes</a>
+        </nav>
+
+        <form th:action="@{/logout}" method="POST" class="mt-auto">
+            <button type="submit" class="text-red-300 text-sm hover:text-red-400 hover:underline w-full text-left flex items-center gap-2">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir del sistema
+            </button>
+        </form>
+    </aside>
+    
+    <aside th:fragment="sidebarTutor" class="w-64 bg-[#0B2A4A] text-white flex flex-col p-6 h-screen sticky top-0">
+        <div class="mb-10 border-b border-white/10 pb-6 text-center">
+            <h1 class="text-xl font-bold">Tutorías ITCH</h1>
+            <p class="text-xs text-emerald-400">Panel Docente</p>
+        </div>
+        
+        <nav class="space-y-4 flex-1">
+            <a th:href="@{/tutor/panel}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-house w-5 text-center"></i> Inicio</a>
+            <a href="#" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-users w-5 text-center"></i> Mis Tutorados</a>
+            <a href="#" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-file-invoice w-5 text-center"></i> Reportes</a>
+            
+            <a th:href="@{/tutor/perfil}" class="flex items-center gap-3 hover:bg-white/10 p-3 rounded-lg transition-colors bg-white/5 border border-white/10">
+                <i class="fa-solid fa-user-gear w-5 text-center text-blue-300"></i> Mi Perfil
+            </a>
+        </nav>
+
+        <form th:action="@{/logout}" method="POST" class="mt-auto">
+            <button type="submit" class="text-red-300 text-sm hover:text-red-400 hover:underline w-full text-left flex items-center gap-2">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir del sistema
+            </button>
+        </form>
+    </aside>
+
+    <footer th:fragment="footer" class="mt-12 pt-6 border-t border-slate-200 text-center text-slate-400 text-sm pb-4">
+        <p>&copy; 2026 Instituto Tecnológico de Chilpancingo. Sistema de Tutorías.</p>
+    </footer>
+
+</body>
+</html>

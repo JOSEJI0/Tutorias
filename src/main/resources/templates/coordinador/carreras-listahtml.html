@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Carrera - ITCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <main class="flex-1 p-10">
+        <div class="max-w-2xl mx-auto">
+            <a th:href="@{/coordinador/carreras}" class="text-blue-600 hover:underline mb-4 inline-block">&larr; Volver</a>
+            <h1 class="text-3xl font-bold text-[#0B2A4A] mb-8">Editar Carrera</h1>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <form th:action="@{/coordinador/carreras/actualizar}" method="POST" class="space-y-6">
+                    <input type="hidden" name="idCarrera" th:value="${carrera.idCarrera}">
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Nombre</label>
+                        <input type="text" name="nombre" th:value="${carrera.nombreCarrera}" required class="w-full mt-1 border rounded px-4 py-2">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Clave Oficial</label>
+                        <input type="text" name="clave" th:value="${carrera.claveOficial}" required class="w-full mt-1 border rounded px-4 py-2">
+                    </div>
+                    <button type="submit" class="bg-[#0B2A4A] text-white px-8 py-2 rounded font-bold">Guardar Cambios</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

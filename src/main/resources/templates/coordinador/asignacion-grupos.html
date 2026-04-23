@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragments/layout :: encabezado('Asignar Tutorados')}"></th:block>
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <div th:replace="~{fragments/layout :: sidebarCoordinador}"></div>
+
+    <main class="flex-1 p-10 overflow-y-auto flex flex-col">
+        <div class="max-w-5xl mx-auto w-full flex-1">
+            <header class="mb-8 mt-2">
+                <h1 class="text-3xl font-bold text-[#0B2A4A]"><i class="fa-solid fa-link mr-2"></i> Asignar Tutorados</h1>
+                <p class="text-slate-500">Vincula alumnos a un tutor para el periodo actual.</p>
+            </header>
+
+            <form th:action="@{/coordinador/asignacion/guardar}" method="POST" class="space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Nombre del Grupo</label>
+                        <input type="text" name="nombreGrupo" placeholder="Ej. 7A-SISC" required class="w-full mt-1 border rounded-lg px-4 py-2">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Tutor Responsable</label>
+                        <select name="tutor.idTutor" required class="w-full mt-1 border rounded-lg px-4 py-2">
+                            <option th:each="t : ${tutores}" th:value="${t.idTutor}" th:text="${t.usuario.nombre + ' ' + t.usuario.apellidos}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Carrera</label>
+                        <select name="carrera.idCarrera" required class="w-full mt-1 border rounded-lg px-4 py-2">
+                            <option th:each="c : ${carreras}" th:value="${c.idCarrera}" th:text="${c.nombreCarrera}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Periodo</label>
+                        <select name="periodo.idPeriodo" required class="w-full mt-1 border rounded-lg px-4 py-2">
+                            <option th:each="p : ${periodos}" th:value="${p.idPeriodo}" th:text="${p.nombrePeriodo}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-6 bg-slate-50 border-b border-slate-200 flex justify-between">
+                        <h3 class="font-bold text-slate-700">Seleccionar Alumnos</h3>
+                        <span class="text-xs text-slate-400">Marca los alumnos que se asignarán a este grupo</span>
+                    </div>
+                    <div class="max-h-96 overflow-y-auto p-4">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-slate-400 font-bold border-b">
+                                <tr><th class="px-4 py-2">Asignar</th><th class="px-4 py-2">No. Control</th><th class="px-4 py-2">Nombre</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr th:each="e : ${estudiantes}">
+                                    <td class="px-4 py-3"><input type="checkbox" name="idEstudiantes" th:value="${e.idEstudiante}" class="w-4 h-4 text-blue-600"></td>
+                                    <td class="px-4 py-3 font-mono" th:text="${e.numeroControl}"></td>
+                                    <td class="px-4 py-3 font-medium" th:text="${e.usuario.nombre + ' ' + e.usuario.apellidos}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-[#0B2A4A] text-white px-10 py-3 rounded-xl font-bold hover:bg-[#1a3a5a] shadow-lg transition-all">
+                        Confirmar Asignación
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </main>
+</body>
+</html>

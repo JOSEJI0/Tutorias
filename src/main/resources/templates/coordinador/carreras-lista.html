@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragments/layout :: encabezado('Gestión de Carreras')}"></th:block>
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <div th:replace="~{fragments/layout :: sidebarCoordinador}"></div>
+
+    <main class="flex-1 p-10 overflow-y-auto flex flex-col">
+        <div class="max-w-4xl mx-auto w-full flex-1">
+            <header class="mb-8 mt-2">
+                <h1 class="text-3xl font-bold text-[#0B2A4A]"><i class="fa-solid fa-book-bookmark mr-2"></i> Carreras</h1>
+                <p class="text-slate-500">Administración del catálogo de programas educativos.</p>
+            </header>
+
+            <div th:if="${param.error != null and param.error[0] == 'vinculado'}" class="mb-6 bg-amber-50 border-l-4 border-amber-500 p-4 text-amber-700">
+                <i class="fa-solid fa-triangle-exclamation mr-2"></i> No se puede eliminar la carrera porque tiene alumnos o grupos asociados.
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                <form th:action="@{/coordinador/carreras/guardar}" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Nombre de la Carrera</label>
+                        <input type="text" name="nombre" placeholder="Ej. Ing. Civil" required class="w-full mt-1 bg-slate-50 border rounded px-4 py-2">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase">Clave Oficial</label>
+                        <input type="text" name="clave" placeholder="Ej. ICIV-2010" required class="w-full mt-1 bg-slate-50 border rounded px-4 py-2">
+                    </div>
+                    <button type="submit" class="bg-[#0B2A4A] text-white py-2 rounded font-bold hover:bg-[#1a3a5a]">Agregar Carrera</button>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-400 font-bold border-b">
+                        <tr><th class="px-6 py-4">Clave</th><th class="px-6 py-4">Nombre</th><th class="px-6 py-4 text-center">Acciones</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr th:each="c : ${carreras}" class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-mono" th:text="${c.claveOficial}"></td>
+                            <td class="px-6 py-4 font-bold text-[#0B2A4A]" th:text="${c.nombreCarrera}"></td>
+                            <td class="px-6 py-4 text-center space-x-4">
+                                <a th:href="@{/coordinador/carreras/editar/{id}(id=${c.idCarrera})}" class="text-blue-400 hover:text-blue-600"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a th:href="@{/coordinador/carreras/eliminar/{id}(id=${c.idCarrera})}" class="text-red-400 hover:text-red-600" onclick="return confirm('¿Eliminar carrera?');"><i class="fa-solid fa-trash-can"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </main>
+</body>
+</html>

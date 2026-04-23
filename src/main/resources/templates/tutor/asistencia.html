@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pase de Lista - Tutorías ITCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <aside class="w-64 bg-[#0B2A4A] text-white flex flex-col p-6 h-screen sticky top-0">
+        <div class="mb-10 border-b border-white/10 pb-6 text-center">
+            <h1 class="text-xl font-bold">Tutorías ITCH</h1>
+            <p class="text-xs text-blue-300">Panel de Tutor</p>
+        </div>
+        <nav class="space-y-4 flex-1">
+            <a th:href="@{/tutor/panel}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="#" class="flex items-center gap-3 bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-list-check"></i> Tomar Asistencia</a>
+            <a href="#" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-file-invoice"></i> Reportes</a>
+        </nav>
+        <a th:href="@{/login}" class="text-red-300 text-sm hover:underline mt-auto"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir del sistema</a>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <a th:href="@{/tutor/panel}" class="text-slate-400 hover:text-[#0B2A4A] transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al panel
+                </a>
+                <div class="text-right">
+                    <h2 class="text-2xl font-bold text-[#0B2A4A]" th:text="${grupo.nombreGrupo}">7A-SISC</h2>
+                    <p class="text-sm text-slate-500" th:text="${grupo.carrera.nombreCarrera}">Ingeniería en Sistemas</p>
+                </div>
+            </div>
+
+            <form th:action="@{/tutor/guardar-asistencia}" method="POST">
+                <input type="hidden" name="idGrupo" th:value="${grupo.idGrupo}">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Semana de Trabajo</label>
+                        <select name="semana" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="1">Semana 1</option>
+                            <option value="2">Semana 2</option>
+                            <option value="3">Semana 3</option>
+                        </select>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Actividad del PAT</label>
+                        <select name="idActividad" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="1">Integración Grupal</option>
+                            <option value="2">Detección de Necesidades</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-8">
+                    <div class="p-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/50">
+                        <h3 class="font-bold text-[#0B2A4A] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i> Lista de Asistencia
+                        </h3>
+                        <span class="text-xs text-slate-400" th:text="${#lists.size(estudiantes)} + ' alumnos en total'">0 alumnos</span>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-50">
+                                <th class="px-8 py-4">No. Control</th>
+                                <th class="px-8 py-4">Estudiante</th>
+                                <th class="px-8 py-4 text-center">Asistencia</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <tr th:each="estudiante : ${estudiantes}" class="hover:bg-slate-50/30 transition-colors">
+                                <td class="px-8 py-4 text-sm font-mono text-slate-500" th:text="${estudiante.numeroControl}">22520185</td>
+                                <td class="px-8 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#0B2A4A] font-bold text-xs" 
+                                             th:text="${#strings.substring(estudiante.usuario.nombre,0,1)}">I</div>
+                                        <span class="font-medium text-slate-700" th:text="${estudiante.usuario.nombre} + ' ' + ${estudiante.usuario.apellidos}">Nombre Alumno</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-4 text-center">
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" name="asistencias" th:value="${estudiante.idEstudiante}" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+                                    </label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-end gap-4">
+                    <button type="submit" class="bg-[#0B2A4A] text-white px-10 py-3 rounded-xl font-bold shadow-lg hover:bg-[#1a3a5a] transition-all">
+                        Finalizar y Enviar a Revisión <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

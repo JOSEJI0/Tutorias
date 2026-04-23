@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragments/layout :: encabezado('Editar Tutor')}"></th:block>
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <div th:replace="~{fragments/layout :: sidebarCoordinador}"></div>
+
+    <main class="flex-1 p-10 overflow-y-auto flex flex-col">
+        <div class="max-w-3xl mx-auto w-full flex-1">
+            <a th:href="@{/coordinador/tutores}" class="text-blue-600 hover:text-blue-800 hover:underline text-sm mb-4 inline-block transition-colors">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Volver al listado
+            </a>
+            
+            <header class="mb-8 mt-2">
+                <h1 class="text-3xl font-bold text-[#0B2A4A]">Editar Tutor</h1>
+                <p class="text-slate-500">Actualiza la información básica del docente.</p>
+            </header>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <form th:action="@{/coordinador/tutores/actualizar}" method="POST" class="space-y-6">
+                    <input type="hidden" name="idTutor" th:value="${tutor.idTutor}">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase">RFC del Empleado</label>
+                            <input type="text" name="rfc" th:value="${tutor.rfcEmpleado}" required class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase">Correo Institucional</label>
+                            <input type="email" name="correo" th:value="${tutor.usuario.correoInstitucional}" required class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase">Nombre(s)</label>
+                            <input type="text" name="nombre" th:value="${tutor.usuario.nombre}" required class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase">Apellidos</label>
+                            <input type="text" name="apellidos" th:value="${tutor.usuario.apellidos}" required class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-4 pt-6 mt-6 border-t border-slate-100">
+                        <a th:href="@{/coordinador/tutores}" class="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">Cancelar</a>
+                        <button type="submit" class="bg-[#0B2A4A] text-white px-8 py-3 rounded-lg font-bold shadow-md hover:bg-[#1a3a5a] transition-colors">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragments/layout :: encabezado('Panel de Tutor')}"></th:block>
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <div th:replace="~{fragments/layout :: sidebarTutor}"></div>
+
+    <main class="flex-1 p-10 overflow-y-auto flex flex-col">
+        <div class="max-w-6xl mx-auto w-full flex-1">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-[#0B2A4A]">Bienvenido, Docente</h2>
+                <p class="text-slate-500 mt-1">Hoy es un buen día para impulsar el éxito académico de tus grupos.</p>
+            </header>
+
+            <div th:if="${param.exito != null}" class="mb-6 bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm">
+                <div class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-3"></i><p class="text-emerald-700 font-medium">Operación realizada con éxito.</p></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div><p class="text-slate-400 text-sm font-medium">Tutorados Activos</p><h3 class="text-3xl font-bold text-slate-800" th:text="${tutoradosActivos}">0</h3></div>
+                    <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div><p class="text-slate-400 text-sm font-medium">Sesiones Impartidas</p><h3 class="text-3xl font-bold text-slate-800" th:text="${sesionesImpartidas}">0</h3></div>
+                    <div class="w-12 h-12 bg-green-50 text-green-500 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-calendar-day"></i></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div><p class="text-slate-400 text-sm font-medium">Alertas</p><h3 class="text-3xl font-bold text-red-500" th:text="${alertas}">0</h3></div>
+                    <div class="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="p-6 border-b border-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-lg text-[#0B2A4A]">Grupos Asignados</h3>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 text-slate-400 text-[10px] uppercase tracking-widest font-bold">
+                            <tr>
+                                <th class="px-6 py-4">Grupo</th>
+                                <th class="px-6 py-4">Carrera</th>
+                                <th class="px-6 py-4 text-center">ID</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr th:each="grupo : ${grupos}" class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-6 py-4 font-bold text-slate-700" th:text="${grupo.nombreGrupo}">GRUPO</td>
+                                <td class="px-6 py-4 text-sm text-slate-500" th:text="${grupo.carrera.nombreCarrera}">CARRERA</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-bold" th:text="${grupo.idGrupo}">1</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(grupos)}">
+                                <td colspan="3" class="px-6 py-10 text-center text-slate-400 italic">No tienes grupos asignados para este periodo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 self-start sticky top-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-blue-500 text-white rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus"></i></div>
+                        <h3 class="font-bold text-lg text-[#0B2A4A]">Captura de Sesión</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6">Selecciona un grupo para registrar la asistencia y evidencias de la semana.</p>
+                    
+                    <form th:action="@{/tutor/asistencia}" method="POST" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Seleccionar Grupo</label>
+                            <select name="idGrupo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer">
+                                <option th:each="g : ${grupos}" th:value="${g.idGrupo}" th:text="${g.nombreGrupo}">Grupo...</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-[#0B2A4A] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#1a3a5a] transition-all flex items-center justify-center gap-2">
+                            Iniciar Pase de Lista <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </main>
+</body>
+</html>

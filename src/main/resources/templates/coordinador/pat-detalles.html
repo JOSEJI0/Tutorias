@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Temas del PAT - ITCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 min-h-screen flex font-sans text-slate-800">
+
+    <aside class="w-64 bg-[#0B2A4A] text-white flex flex-col p-6 h-screen sticky top-0">
+        <div class="mb-10 border-b border-white/10 pb-6 text-center">
+            <h1 class="text-xl font-bold">Coordinación</h1>
+        </div>
+		<nav class="space-y-4 flex-1">
+		            <a th:href="@{/coordinador/panel}" class="flex items-center gap-3 bg-white/10 p-3 rounded-lg transition-colors"><i class="fa-solid fa-chart-line"></i> Resumen</a>
+		            <a th:href="@{/coordinador/tutores}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-chalkboard-user"></i> Tutores</a>
+		            <a th:href="@{/coordinador/estudiantes}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg"><i class="fa-solid fa-user-graduate"></i> Estudiantes</a>
+		            <a th:href="@{/coordinador/carreras}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-book-bookmark"></i> Carreras</a>
+		    		<a th:href="@{/coordinador/asignacion}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-users"></i> Asignación</a>
+		            <a th:href="@{/coordinador/busquedas}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-magnifying-glass"></i> Consultas</a>
+		            <a href="#" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors"><i class="fa-solid fa-file-pdf"></i> Reportes PAT</a>
+		        	<a th:href="@{/coordinador/pat}" class="flex items-center gap-3 hover:bg-white/5 p-3 rounded-lg transition-colors">
+		       			 <i class="fa-solid fa-book"></i> Plan PAT
+		   			 </a>
+		 </nav>
+        <a th:href="@{/login}" class="text-red-300 text-sm mt-auto hover:underline">Salir</a>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto">
+        <div class="max-w-5xl mx-auto">
+            <a th:href="@{/coordinador/pat}" class="text-blue-600 hover:underline mb-4 inline-block">&larr; Volver a Planes</a>
+            
+            <header class="mb-8">
+                <h1 class="text-3xl font-bold text-[#0B2A4A]" th:text="'Temario del PAT: ' + ${pat.periodo.nombrePeriodo}"></h1>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 self-start sticky top-10">
+                    <h3 class="font-bold text-[#0B2A4A] mb-4">Agregar Tema</h3>
+                    <form th:action="@{/coordinador/pat/{id}/actividades/guardar(id=${pat.idPat})}" method="POST" class="space-y-4">
+                        <div>
+                            <label class="text-xs font-bold text-slate-400">SEMANA</label>
+                            <input type="number" name="semana" placeholder="Ej. 1" required class="w-full mt-1 border rounded px-4 py-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400">TÍTULO DEL TEMA</label>
+                            <input type="text" name="titulo" placeholder="Ej. Integración Grupal" required class="w-full mt-1 border rounded px-4 py-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400">DESCRIPCIÓN</label>
+                            <textarea name="descripcion" rows="3" required class="w-full mt-1 border rounded px-4 py-2"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-[#0B2A4A] text-white py-2 rounded font-bold">Guardar Tema</button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="space-y-4">
+                        <div th:each="a : ${actividades}" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex justify-between items-start">
+                            <div>
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block" th:text="'Semana ' + ${a.semanaProgramada}"></span>
+                                <h4 class="font-bold text-lg text-slate-800" th:text="${a.titulo}"></h4>
+                                <p class="text-sm text-slate-500 mt-2" th:text="${a.descripcion}"></p>
+                            </div>
+                            <a th:href="@{/coordinador/pat/{idPat}/actividades/eliminar/{idAct}(idPat=${pat.idPat}, idAct=${a.idActividad})}" class="text-red-400 hover:text-red-600" onclick="return confirm('¿Eliminar actividad?');">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(actividades)}" class="bg-white p-10 text-center rounded-xl border border-slate-200 text-slate-400">
+                            Aún no hay temas registrados para este plan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
